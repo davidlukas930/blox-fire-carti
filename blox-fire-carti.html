@@ -10665,27 +10665,6 @@ if(o&&o!==uid){SOC.child('owners/'+ME).set(uid).then(function(){window.__idOk=tr
 try{window.__verRefresh&&__verRefresh()}catch(e){}
 },false)});
 })();
-var invT=0;
-SOC.child('tinv/'+ME).on('value',function(s){
-var v=s.val();clearInterval(invT);if(!v)return;
-var done=false,shown=false,cur=s.ref;
-function fin(){done=true;clearInterval(invT)}
-function tryShow(){
-if(done)return;
-if(sNow()-(+v.t||0)>60000||!isFriend(v.id)){fin();cur.remove();return}
-if(window.NLTEAM&&NLTEAM.inTeam()){fin();SOC.child('tres/'+v.id).set({id:ME,n:myName(),ok:0,t:sNow()});cur.remove();return}
-var ok=false;try{ok=window.NLINV&&NLINV({name:v.n,id:v.id,avatar:window.NLHEAD?NLHEAD('#4a2a18','#c98a5a',72,v.av):'',
-onAccept:function(){fin();SOC.child('tres/'+v.id).set({id:ME,n:myName(),ok:1,t:sNow()});cur.remove();window.NLTEAM&&NLTEAM.joined({id:v.id,n:v.n},false)},
-onReject:function(){fin();SOC.child('tres/'+v.id).set({id:ME,n:myName(),ok:0,t:sNow()});cur.remove()}})}catch(e){}
-if(ok){shown=true;clearInterval(invT)}
-}
-tryShow();if(!done&&!shown)invT=setInterval(tryShow,1500);
-});
-SOC.child('tres/'+ME).on('value',function(s){
-var v=s.val();if(!v)return;s.ref.remove();if(sNow()-(+v.t||0)>40000)return;
-if(v.ok){if(window.NLTEAM&&!NLTEAM.inTeam())NLTEAM.joined({id:v.id,n:v.n},true);else if(!(window.NLTEAM&&NLTEAM.addExtra&&NLTEAM.addExtra({id:v.id,n:v.n})))MPF.tmsg(v.id,{k:'leave'})}
-else say2(String(v.n||'AMIGO').slice(0,10)+' RECUSOU O CONVITE');
-});
 SOC.child('tmsg/'+ME).on('child_added',function(s){var m=s.val()||{};s.ref.remove();if(sNow()-(+m.t||0)>20000)return;if(m.k==='ri'){if(isFriend(m.from)&&window.NLROOMINV)NLROOMINV(String(m.from),String(m.mid||''));return}if(window.NLTEAM)NLTEAM.msg(m.from,m)});
 var offT=0;
 SOC.child('online').on('value',function(){
@@ -13454,7 +13433,7 @@ function btn(label,bg,onclick){var b=document.createElement('button');b.type='bu
 
 /* ---------- botão de equipe ---------- */
 var ob=document.createElement('button');ob.id='mfTeamBtn';ob.type='button';ob.textContent='EQUIPE';
-ob.style.cssText='display:none;position:fixed;z-index:2147480100;right:calc(10px + env(safe-area-inset-right,0px));top:calc(250px + env(safe-area-inset-top,0px));padding:10px 16px;border:3px solid #000;border-bottom:6px solid #6b3a00;border-radius:10px;background:linear-gradient(#ffe370,#ffb800);color:#241600;font:800 14px system-ui,sans-serif';
+ob.style.cssText='display:none;position:fixed;z-index:2147480100;right:calc(10px + env(safe-area-inset-right,0px));top:calc(150px + env(safe-area-inset-top,0px));padding:10px 16px;border:3px solid #000;border-bottom:6px solid #6b3a00;border-radius:10px;background:linear-gradient(#ffe370,#ffb800);color:#241600;font:800 14px system-ui,sans-serif';
 ob.onclick=openPanel;document.body.appendChild(ob);
 
 /* ---------- painel de convite ---------- */
