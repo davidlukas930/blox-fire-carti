@@ -6067,15 +6067,8 @@ function rmRoom(){const r=RM.cur;if(!r)return rpg('nlRm');try{rchatStart(r.id)}c
  ${r.g?`<div class="a ptb" style="left:840px;top:690px;width:980px;height:340px"><div class="a tx" style="left:30px;top:24px;font-size:32px">LISTA DE ESPECTADORES ${SP.length}/30</div>
  <button class="rsl a em" data-a="rm_sp" style="left:30px;top:84px;width:700px;justify-content:center;overflow:hidden;white-space:nowrap;font-size:26px;${meSp?'background:#2e7d4a;color:#fff':''}">${meSp?'ASSISTINDO ✓ · VAI JUNTO AO DECOLAR':(host?'ASSISTIR · NÃO JOGAR (VOCÊ SAI DA VAGA)':'ASSISTIR · TOQUE NO QUADRADO')}</button>
  <div class="a" style="left:30px;top:190px;width:920px;height:140px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none;font-size:26px;color:#b4b3c0">${SP.length?SP.map(x=>{const f=FR.find(z=>String(z.id)===x.id),av=(f&&f.av)||(window.__rmAv&&window.__rmAv[x.id])||null;if(!av)MPF.rm.fetchAv(x.id);return `<span style="display:inline-flex;align-items:center;margin:0 22px 8px 0;white-space:nowrap"><span style="display:flex">${head((f&&f.h)||'#4a2a18',(f&&f.s)||'#c98a5a',48,av)}</span><span style="margin-left:10px;color:${x.id===me?'#ffc107':'#e6e5ee'}">${esc(String(x.n).toUpperCase())}${((x.id===me?window.afMeVer:(window.afVer&&afVer(x.id)))?vbi(x.id):'')}</span></span>`}).join(''):'NENHUM ESPECTADOR'}</div></div>`:''}
- <button class="rbt a" data-a="rm_invo" style="left:1850px;top:850px;width:380px;height:80px;font-size:32px">CONVIDAR AMIGOS</button>
  ${host?(allRd?`<button class="a" data-a="rm_go" id="nlRoGo" style="left:1850px;top:940px;width:380px;height:110px;background:linear-gradient(#ffe370,#ffb800 55%,#f29c00);border-bottom:10px solid #c47a00;color:#1a1208;font-size:64px;font-weight:700;text-shadow:none">DECOLAR</button>`:`<button class="a" data-a="rm_go" id="nlRoGo" style="left:1850px;top:940px;width:380px;height:110px;background:#3a3a46;border-bottom:10px solid #22222c;color:#8d8c99;font-size:28px;text-shadow:none">AGUARDANDO PRONTOS</button>`):(!meP?`<div class="a" style="left:1850px;top:940px;width:380px;height:110px;background:#3a3a46;border-bottom:10px solid #22222c;color:#cfcfda;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center">ASSISTINDO · VAI JUNTO AO DECOLAR</div>`:`<button class="a" data-a="rm_rdy" id="nlRoGo" style="left:1850px;top:940px;width:380px;height:110px;background:${meRd?'#2e7d4a':'linear-gradient(#ffe370,#ffb800 55%,#f29c00)'};border-bottom:10px solid ${meRd?'#1d5230':'#c47a00'};color:${meRd?'#fff':'#1a1208'};font-size:${meRd?34:56}px;font-weight:700;text-shadow:none">${meRd?'PRONTO ✓ (TOQUE P/ CANCELAR)':'PRONTO'}</button>`)}
- <div id="nlRi"></div>`}
-function rmInv(){const ov=$('nlRi');if(!ov)return;const L=FR.filter(f=>!f.bot);
- const rows=L.map((f,i)=>{const on=MPF.isOn(f.id);return `<div class="rsl a" style="left:0;top:${i*104}px;width:1000px"><span style="display:flex;margin-right:18px;position:relative">${head(f.h,f.s,54,f.av)}</span><span style="flex:1;overflow:hidden">${esc(String(f.n).toUpperCase())}</span><span style="font-size:24px;color:${on?'#3ddc84':'#8a8896'};margin:0 20px">${on?'ONLINE':'OFFLINE'}</span><button data-a="rm_inv:${f.id}" style="height:64px;padding:0 24px;border:0;background:${on?'#ffc107':'#3a3a46'};color:${on?'#1a1208':'#8d8c99'};font:inherit;font-size:26px">CONVIDAR</button></div>`}).join('');
- ov.innerHTML=`<div class="a rkp" style="left:560px;top:120px;width:1120px;height:840px"><div class="a tx" style="left:0;width:1120px;top:26px;text-align:center;font-size:44px;color:#ffc107">CONVIDAR AMIGOS</div>
- <div class="a" style="left:60px;top:110px;width:1000px;height:600px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none">${rows||'<div class="a tx" style="left:0;top:200px;width:1000px;text-align:center;font-size:34px;color:#9b9aa8">VOCÊ AINDA NÃO TEM AMIGOS</div>'}</div>
- <button class="rbt a" data-a="rm_invx" style="left:380px;top:740px;width:360px;height:72px">FECHAR</button></div>`;
- ov.style.display='block';ov.onpointerdown=e=>e.stopPropagation()}
+	 <div id="nlRi"></div>`}
 function rmSpecLaunch(r){
  const w=MPF.rm.watchPlan(r);if(!w){dropRoom('NÃO FOI POSSÍVEL ASSISTIR ESTA PARTIDA');rpg('nlRm');return}
  if(String(r.h)===myId()){RM.leaving=1;try{MPF.rm.leave(true)}catch(e){}RM.cur=null;RM.leaving=0}else dropRoom();MAP='arena';duo=r.m==='duo';botOn=false;
@@ -6166,11 +6159,6 @@ window.__admJoinAny=function(id,mode,done){
   fin(true,err==='spec'?'VOCÊ ENTROU COMO ESPECTADOR (ADM)':'VOCÊ ENTROU NA SALA (ADM)')})};
 window.__admRooms=function(cb){if(!onl())return cb([],'off');MPF.rm.listAll(cb)};
 function inviteJoin(rid){if(!onl())return;MPF.rm.get(rid,(r,err)=>{if(!r){say('SALA NÃO ENCONTRADA');return}if(cnt(r)>=mx(r)){if(r.g){specRoom(r.id,'',true);return}say('SALA CHEIA');return}joinRoom(r.id,'',true)})}
-window.NLROOMINV=(from,rid)=>{
- if(!/^[0-9]{9}$/.test(rid)||TEAM||(RM.cur&&RM.cur.id===rid))return;
- const f=FR.find(x=>String(x.id)===String(from));
- const tryShow=k=>{if(window.__gst!=='lobby'&&k>0)return;const ok=window.NLINV&&NLINV({name:f?f.n:'AMIGO',id:from,title:'CONVITE PARA SALA',sub:'TE CHAMOU PRA UMA SALA',avatar:f?head(f.h,f.s,72,f.av):'',onAccept:()=>inviteJoin(rid),onReject:()=>{}});if(!ok&&k<8)setTimeout(()=>tryShow(k+1),1500)};
- tryShow(0)};
 function rmAct(a){const [k,v]=[a.split(':')[0],a.slice(a.indexOf(':')+1)];
  if(k==='open'){if(ROOMS_MANUT){say('MANUTENÇÃO');return}RM.q='';RM.found=null;rpg('nlRm')}
  else if(k==='chat')rchatOpen()
@@ -6200,10 +6188,7 @@ function rmAct(a){const [k,v]=[a.split(':')[0],a.slice(a.indexOf(':')+1)];
  else if(k==='rdy'){const r=RM.cur;if(!r)return;const me=MPF.rm.slots(r).find(x=>x&&x.id===myId());MPF.rm.ready(!(me&&me.rd),ok=>{if(!ok)say('ERRO')})}
  else if(k==='sp'){const r=RM.cur;if(!r)return;if(MPF.rm.isSpec()){say('TOQUE EM UMA VAGA PARA JOGAR');return}MPF.rm.toSpec((ok,er)=>say(ok?'VOCÊ ESTÁ ASSISTINDO':er==='perm'?'ATUALIZE AS REGRAS DO FIREBASE':er==='nospec'?'SALA NÃO PERMITE ESPECTADORES':'NÃO FOI POSSÍVEL ASSISTIR'))}
  else if(k==='mv'){if(!RM.cur)return;MPF.rm.move(+v,ok=>{if(!ok)say('VAGA OCUPADA')})}
- else if(k==='invo'){if(!onl()){say('SEM CONEXÃO ONLINE');return}rmInv()}
- else if(k==='invx'){const o=$('nlRi');if(o)o.style.display='none';rmRoom()}
- else if(k==='inv'){const r=RM.cur;if(!r)return;if(cnt(r)>=mx(r)){say('SALA CHEIA');return}if(!MPF.isOn(v)){say('AMIGO OFFLINE');return}MPF.rm.invite(String(v),(ok,er)=>say(ok?'CONVITE ENVIADO':er==='perm'?'ATUALIZE AS REGRAS DO FIREBASE':'ERRO AO CONVIDAR'))}
- else if(k==='go'){const r=RM.cur;if(!r)return;if(String(r.h)!==myId()){say('AGUARDANDO O ANFITRIÃO');return}if(RM.busy)return;
+	else if(k==='go'){const r=RM.cur;if(!r)return;if(String(r.h)!==myId()){say('AGUARDANDO O ANFITRIÃO');return}if(RM.busy)return;
   if(MPF.rm.slots(r).some(x=>x&&x.id!==myId()&&!x.rd)){say('NEM TODOS ESTÃO PRONTOS');return}RM.busy=1;
   MPF.rm.start((plan,err)=>{RM.busy=0;if(err==='spec')return;if(err){say(err==='ready'?'NEM TODOS ESTÃO PRONTOS':err==='need2'?'PRECISA DE 2 JOGADORES PARA VOCÊ ASSISTIR':err==='perm'?'ATUALIZE AS REGRAS DO FIREBASE':'ERRO AO DECOLAR');return}rmLaunch(RM.cur||r,plan)})}}
 const PS_N=50,PS_XP=200,PS_PREM=600,PS_LV=60,PS_KEY='mf_pass3',PS_OLD='mf_pass',PS_OLD2='mf_pass2',PS_OLD3='mf_pass3a';
@@ -10665,7 +10650,7 @@ if(o&&o!==uid){SOC.child('owners/'+ME).set(uid).then(function(){window.__idOk=tr
 try{window.__verRefresh&&__verRefresh()}catch(e){}
 },false)});
 })();
-SOC.child('tmsg/'+ME).on('child_added',function(s){var m=s.val()||{};s.ref.remove();if(sNow()-(+m.t||0)>20000)return;if(m.k==='ri'){if(isFriend(m.from)&&window.NLROOMINV)NLROOMINV(String(m.from),String(m.mid||''));return}if(window.NLTEAM)NLTEAM.msg(m.from,m)});
+SOC.child('tmsg/'+ME).on('child_added',function(s){var m=s.val()||{};s.ref.remove();if(sNow()-(+m.t||0)>20000)return;if(window.NLTEAM)NLTEAM.msg(m.from,m)});
 var offT=0;
 SOC.child('online').on('value',function(){
 if(!(window.NLTEAM&&NLTEAM.inTeam()))return;var tid=NLTEAM.teamId();if(ONL[tid])return;
