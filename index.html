@@ -10554,8 +10554,8 @@ try{say2(String(n||'JOGADOR').slice(0,10)+' QUER SER SEU AMIGO')}catch(e){}
     var A=AX().AFS,id=s.key;window.__frCloud&&window.__frCloud(id,null,0);A.fr=A.fr.filter(function(f){return String(f.id)!==id});AX().afSave();repaint();s.ref.remove();
   });
 var onSnap=null;function contaOn(){var s=onSnap;if(!s||!ST.on)return;
-ONL={};var oc=0,now=sNow();s.forEach(function(c){var _v=c.val();if(!_v)return;if(c.key!==String(ME)&&now-(+_v.t||0)>150000)return;ONL[c.key]=1;oc++});if(!ONL[ME])oc++;window.__net.n=oc;try{window.__netPaint&&__netPaint()}catch(e){}
-AX().AFS.fr.forEach(function(f){f.d=ONL[f.id]?'#3ddc84':'#777'});
+ONL={};var oc=0,now=sNow();s.forEach(function(c){var _v=c.val();if(!_v)return;var id=String(c.key||'').trim();if(!/^\d{6,10}$/.test(id))return;if(id!==String(ME)&&now-(+_v.t||0)>150000)return;ONL[id]=1;oc++});if(!ONL[String(ME)])oc++;window.ONL=ONL;window.__net.n=oc;try{window.__netPaint&&__netPaint()}catch(e){}
+AX().AFS.fr.forEach(function(f){var id=String(f.id||'').trim();f.d=ONL[id]?'#3ddc84':'#777'});
 repaint();
 }
 SOC.child('online').on('value',function(s){window.__net.err='';onSnap=s;contaOn()},function(){window.__net.err='LISTA BLOQUEADA';try{window.__netPaint()}catch(e){}});
@@ -13477,7 +13477,7 @@ function install(){var p=document.getElementById('mfSquadPanel');if(!p||p.style.
  var title=document.createElement('div');title.textContent='CONVITE 2.0 · AMIGOS';title.style.cssText='color:#ffc107;font-weight:900;font-size:12px;margin-bottom:5px';q.appendChild(title);
  var fs=[];try{fs=(window.AFX&&AFX.AFS&&AFX.AFS.fr||[]).filter(function(f){return f&&!f.bot&&/^\d{6,10}$/.test(String(f.id))}).slice(0,8)}catch(e){}
  if(!fs.length){var empty=document.createElement('div');empty.textContent='Nenhum amigo cadastrado. Digite o ID abaixo.';empty.style.cssText='color:#b9b0cc;font-size:11px';q.appendChild(empty)}
- fs.forEach(function(f){var b=document.createElement('button');b.type='button';b.textContent=clean(f.n||'AMIGO')+' · '+(window.ONL&&ONL[f.id]?'ONLINE':'ID '+f.id);b.style.cssText='display:block;width:100%;margin:3px 0;padding:7px;border:1px solid #4d4b72;border-radius:7px;background:'+(window.ONL&&ONL[f.id]?'#205b39':'#292744')+';color:#fff;font:700 11px system-ui;text-align:left';b.onclick=function(){input.value=String(f.id);var send=p.querySelector('[data-a="inv"]');if(send)send.click()};q.appendChild(b)});
+ fs.forEach(function(f){var id=String(f.id||'').trim(),online=!!(window.ONL&&window.ONL[id]);var b=document.createElement('button');b.type='button';b.textContent=clean(f.n||'AMIGO')+' · '+(online?'ONLINE':'OFFLINE');b.style.cssText='display:block;width:100%;margin:3px 0;padding:7px;border:1px solid #4d4b72;border-radius:7px;background:'+(online?'#205b39':'#292744')+';color:#fff;font:700 11px system-ui;text-align:left';b.onclick=function(){input.value=id;var send=p.querySelector('[data-a="inv"]');if(send)send.click()};q.appendChild(b)});
  var hint=document.createElement('div');hint.textContent='Convites repetidos têm intervalo de 15 segundos · validade de 60 segundos';hint.style.cssText='color:#9b96b5;font-size:10px;margin-top:6px';q.appendChild(hint);p.insertBefore(q,input)}
 setInterval(install,250);
 })();</script>
