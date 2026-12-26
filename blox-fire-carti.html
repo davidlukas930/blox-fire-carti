@@ -5988,7 +5988,7 @@ window.__admRank=function(p,cs){try{var r=cs?window.__mfSetRankCs(p):window.__mf
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ROOMS_MANUT=false;   // salas liberadas
 const RM={flt:0,q:'',cur:null,dr:null,ask:null,list:[],err:'',found:null,busy:0,myPw:'',started:'',leaving:0},RMP=['nlRm','nlRc','nlRo'],FLT=['TODAS AS EQUIPES','SOLO','DUO'];
-const newDr=()=>({name:'SALA DE '+((typeof PERFIL!=='undefined'&&PERFIL.nome)||'JOGADOR'),pw:'',mode:'solo',rounds:5,cape:false,gloo:false,spec:true,priv:false,fun:false});
+const newDr=()=>({name:'SALINHA PERSONALIZA',pw:'',mode:'solo',rounds:5,cape:false,gloo:false,spec:true,priv:false,fun:false});
 const hdr=(t,x)=>pgH(esc(t),x);
 const thumb=(w,h)=>`<div class="rth" style="width:${w}px;height:${h}px"><span>GLADIADORES</span></div>`;
 const sn=r=>r.m==='duo'?'DUO':'SOLO',mx=r=>r.m==='duo'?4:2,yn=v=>v?'SIM':'NÃO';
