@@ -13483,4 +13483,19 @@ function install(){var p=document.getElementById('mfSquadPanel');if(!p||p.style.
  var hint=document.createElement('div');hint.textContent='Convites repetidos têm intervalo de 15 segundos · validade de 60 segundos';hint.style.cssText='color:#9b96b5;font-size:10px;margin-top:6px';q.appendChild(hint);p.insertBefore(q,input)}
 setInterval(install,250);
 })();</script>
+<script data-mf id="mfNoPartnerInvite">(function(){
+'use strict';
+/* Convites de parceiro removidos a pedido do jogador. O painel de equipe continua disponível. */
+function blockInviteButtons(){
+  document.querySelectorAll('#mfSquadPanel [data-a="inv"],#mfSquadQuick,[data-a^="inv:"]').forEach(function(el){
+    if(el.id==='mfSquadQuick'||el.getAttribute('data-a')&&el.getAttribute('data-a').indexOf('inv:')===0)el.remove();
+    else{el.disabled=true;el.style.display='none';}
+  });
+  ['mfSquadInviteV2','nlInv'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none'});
+}
+var oldInvite=window.NLINV;window.NLINV=function(){return false};
+if(window.MPF)window.MPF.invite=function(){try{window.say&&say('CONVITE DE PARCEIRO DESATIVADO')}catch(e){}return false};
+document.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('[data-a]');if(el&&/^inv(?::|$)/.test(el.getAttribute('data-a')||'')){e.preventDefault();e.stopImmediatePropagation()}},true);
+blockInviteButtons();new MutationObserver(blockInviteButtons).observe(document.documentElement,{subtree:true,childList:true});
+})();</script>
 </body></html>
