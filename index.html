@@ -9551,6 +9551,7 @@ const vivosEq=()=>D?D.M.filter(m=>m.hp>0).length:0;
 /* lobby */
 const bsq=el(FONT+'display:none;position:fixed;z-index:30;left:50%;top:8px;transform:translateX(-50%);padding:8px 16px;background:#1f7a3a;border:3px solid #000',null,'button');
 const pn=el(FONT+'display:none;position:fixed;z-index:41;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,360px);padding:14px;background:#14132a;border:3px solid #ffc107;text-align:center;font-size:14px;line-height:2');
+pn.id='mfSquadPanel';
 ['pointerdown','touchstart','mousedown','click'].forEach(n=>[bsq,pn].forEach(e=>e.addEventListener(n,v=>v.stopPropagation())));
 const limpo=t=>String(t).replace(/[<>&"]/g,'').slice(0,12);
 function pinta(){const q=window.__sq,me=window.MPF&&MPF.me?MPF.me():'',tm=window.NLTEAM&&NLTEAM.inTeam()?NLTEAM.teamName():'',L=q&&q.L.length?q.L.map(x=>limpo(x.n)):(tm?[limpo(tm)]:[]),b='font:inherit;padding:6px 10px;margin:3px;background:#2b2b44;color:#fff;border:2px solid #000',v=pn.querySelector('input'),val=v?v.value:'';
@@ -13465,5 +13466,19 @@ box.querySelector('#mfsiNo').onclick=function(){var b=box.querySelector('#mfsiBl
 box.querySelector('#mfsiYes').onclick=function(){if(!open)return;var o=open;open=null;clearInterval(timer);box.style.display='none';o.__accepted=true;try{o.onAccept&&o.onAccept(o)}catch(e){}};
 window.NLINV=function(o){if(o&&o.title==='CONVITE DE SQUAD')return show(o);return oldInvite?oldInvite(o):false};
 if(window.MPF&&oldSend){var last={};window.MPF.invite=function(id,done){var finish=function(ok,msg){if(typeof done==='function')done(ok,msg);else if(msg&&window.say2)say2(msg)};id=String(id||'').trim();var now=Date.now();if(last[id]&&now-last[id]<15000)return finish(false,'AGUARDE 15s ANTES DE REENVIAR');if(!window.MPF.online||!window.MPF.online())return finish(false,'SEM CONEXÃO ONLINE');if(typeof isFriend==='function'&&!isFriend(id))return finish(false,'ADICIONE O JOGADOR COMO AMIGO PRIMEIRO');last[id]=now;return oldSend.call(this,id,function(ok,msg){finish(ok,msg)})}};
+})();</script>
+<script data-mf id="mfSquadPanelV2">(function(){
+'use strict';
+/* Ferramentas visíveis do convite V2 no painel de squad. */
+function clean(v){return String(v||'').replace(/[<>&"']/g,'').slice(0,18)}
+function install(){var p=document.getElementById('mfSquadPanel');if(!p||p.style.display!=='block')return;if(document.getElementById('mfSquadQuick'))return;
+ var input=p.querySelector('input');if(!input)return;
+ var q=document.createElement('div');q.id='mfSquadQuick';q.style.cssText='margin:8px 0 4px;padding:8px;border:2px solid #ffc107;border-radius:10px;background:#1b1a38;text-align:left;line-height:1.25';
+ var title=document.createElement('div');title.textContent='CONVITE 2.0 · AMIGOS';title.style.cssText='color:#ffc107;font-weight:900;font-size:12px;margin-bottom:5px';q.appendChild(title);
+ var fs=[];try{fs=(window.AFX&&AFX.AFS&&AFX.AFS.fr||[]).filter(function(f){return f&&!f.bot&&/^\\d{6,10}$/.test(String(f.id))}).slice(0,8)}catch(e){}
+ if(!fs.length){var empty=document.createElement('div');empty.textContent='Nenhum amigo cadastrado. Digite o ID abaixo.';empty.style.cssText='color:#b9b0cc;font-size:11px';q.appendChild(empty)}
+ fs.forEach(function(f){var b=document.createElement('button');b.type='button';b.textContent=clean(f.n||'AMIGO')+' · '+(window.ONL&&ONL[f.id]?'ONLINE':'ID '+f.id);b.style.cssText='display:block;width:100%;margin:3px 0;padding:7px;border:1px solid #4d4b72;border-radius:7px;background:'+(window.ONL&&ONL[f.id]?'#205b39':'#292744')+';color:#fff;font:700 11px system-ui;text-align:left';b.onclick=function(){input.value=String(f.id);var send=p.querySelector('[data-a="inv"]');if(send)send.click()};q.appendChild(b)});
+ var hint=document.createElement('div');hint.textContent='Convites repetidos têm intervalo de 15 segundos · validade de 60 segundos';hint.style.cssText='color:#9b96b5;font-size:10px;margin-top:6px';q.appendChild(hint);p.insertBefore(q,input)}
+setInterval(install,250);
 })();</script>
 </body></html>
