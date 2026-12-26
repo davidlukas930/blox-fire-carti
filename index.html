@@ -9568,7 +9568,7 @@ if(a==='out'){if(q)q.L.forEach(x=>MPF.tmsg(x.id,{k:'sql'}));window.__sq=null;try
 const id=((pn.querySelector('input')||{}).value||'').trim();
 if(!/^\d{6,10}$/.test(id)){msg('DIGITE O ID DO AMIGO (6 A 10 NÚMEROS)');return}
 if(id===String(MPF.me())){msg('ESSE É O SEU ID');return}
-if(a==='inv'){if(q&&!q.lead){msg('SÓ O LÍDER CONVIDA');return}if(q&&q.L.length>=3){msg('SQUAD CHEIO');return}MPF.tmsg(id,{k:'sqi',n:PERFIL.nome});msg('CONVITE ENVIADO. AGUARDE O AMIGO ACEITAR')}
+if(a==='inv'){msg('CONVITE DE PARCEIRO DESATIVADO')}
 else if(a==='join'){if(q&&q.L.length){msg('SAIA DO SQUAD ATUAL PRIMEIRO');return}MPF.tmsg(id,{k:'sqj',n:PERFIL.nome});msg('PEDIDO ENVIADO. AGUARDE O LÍDER')}});
 let lastTid='';
 setInterval(()=>{bsq.style.display='none';pn.style.display='none';
@@ -9585,7 +9585,7 @@ lastTid=tid;
 /* mensagens */
 window.__sqRx=(from,m,say)=>{let q=window.__sq;const k=m.k;
 if(k==='sqj'){if(window.__gst!=='lobby'||(q&&!q.lead))return;const T=window.NLTEAM;if(T&&T.inTeam()&&String(T.teamId())!==String(from)&&!T.extras().some(x=>x.id===String(from))){if(!T.addExtra({id:from,n:limpo(m.n)}))return;MPF.tmsg(from,{k:'sqok',n:PERFIL.nome});return}q=q||(window.__sq={lead:true,L:[]});if(!q.L.some(x=>x.id===from)){if(q.L.length>=3)return;q.L.push({id:from,n:limpo(m.n)})}MPF.tmsg(from,{k:'sqok',n:PERFIL.nome});say(limpo(m.n)+' ENTROU NO SQUAD');try{window.NLTEAM&&!NLTEAM.inTeam()&&NLTEAM.joined({id:from,n:limpo(m.n)},true)}catch(e){}if(pn.style.display==='block')pinta()}
-else if(k==='sqi'){if(window.__gst!=='lobby'||(q&&q.L.length)||(window.NLTEAM&&NLTEAM.inTeam()))return;const nm=limpo(m.n),ac=()=>MPF.tmsg(from,{k:'sqj',n:PERFIL.nome});let ok=false;try{ok=window.NLINV&&NLINV({name:nm,id:from,title:'CONVITE DE SQUAD',sub:'QUER JOGAR COM VOCÊ',onAccept:ac,onReject:()=>{}})}catch(e){}if(!ok)say(nm+' CONVIDOU VOCÊ · ABRA O SQUAD E DIGITE O ID '+from)}
+else if(k==='sqi'){return}
 else if(k==='sqok'){window.__sq={lead:false,L:[{id:from,n:limpo(m.n)}]};say('VOCÊ ENTROU NO SQUAD');try{window.NLTEAM&&!NLTEAM.inTeam()&&NLTEAM.joined({id:from,n:limpo(m.n)},false)}catch(e){}if(pn.style.display==='block')pinta()}
 else if(k==='sql'){if(q){q.L=q.L.filter(x=>x.id!==from);if(!q.L.length||!q.lead)window.__sq=null}try{window.NLTEAM&&NLTEAM.inTeam()&&NLTEAM.teamId()===String(from)&&NLTEAM.leave(0)}catch(e){}if(D){const x=D.M.find(y=>y.id===from);if(x){if(D.lead)tira(x);else sqCaiu()}}}
 else if(D&&BR.on){if(k==='sqr'&&D.lead){if(m.to==='L'||m.to===String(MPF.me()))levanta();else MPF.tmsg(m.to,{k:'sqv'})}
@@ -10876,23 +10876,8 @@ r.set(Date.now()).then(function(){cb('ok')},function(){
 r.once('value').then(function(x){cb(x.exists()?'used':'err')},function(){cb('err')})})},function(){cb('err')})};
 MPF.sorteHist=function(o){var m=sorteMe();if(!m)return;
 SOC.child('sorte/'+m+'/h').push({p:String(o.p).slice(0,16),c:Math.max(0,Math.min(1000,Math.floor(+o.c||0))),b:String(o.b||'s').slice(0,1),t:Date.now()}).catch(function(){})};
-	MPF.invite=function(id){
-	var done=arguments[1],finish=function(ok,msg){if(typeof done==='function')done(ok,msg);else if(msg)say2(msg)};
-	if(!SOC||!AX()||!ST.on)return finish(false,'SEM CONEXÃO ONLINE');
-	try{if(window.firebase&&firebase.auth&&firebase.auth()&&!firebase.auth().currentUser)return finish(false,'ENTRE COM E-MAIL PARA CONVIDAR');}catch(e){}
-	id=String(id||'').trim();var me=String(AX().AFS.me),now=sNow();
-	if(!/^\d{6,10}$/.test(id))return finish(false,'JOGADOR INVÁLIDO');
-	if(id===me)return finish(false,'ESSE É VOCÊ');
-	if(!isFriend(id))return finish(false,'ADICIONE O JOGADOR COMO AMIGO PRIMEIRO');
-	var ref=SOC.child('tinv/'+id),payload={id:me,n:String(myName()||'JOGADOR').slice(0,24),av:MYAVD||null,t:now,r:String(now)+'_'+Math.random().toString(36).slice(2,8)};
-	var attempt=function(n){ref.set(payload).then(function(){
-	 finish(true,'CONVITE ENVIADO');
-	 try{MPF.tmsg(id,{k:'ri'}).catch(function(){})}catch(e){}
-	 setTimeout(function(){ref.once('value').then(function(s){var v=s.val();if(v&&String(v.r)===payload.r)s.ref.remove()}).catch(function(){})},10000)
-	}).catch(function(e){var c=String(e&&((e.code||'')+' '+e.message)||e);if(n<3&&!/permission|unauthorized/i.test(c))return setTimeout(function(){attempt(n+1)},700*n);finish(false,/permission|unauthorized/i.test(c)?'SEM PERMISSÃO PARA ENVIAR CONVITE':'FALHA TEMPORÁRIA. TENTE NOVAMENTE')})};
-	attempt(1);
-	};
-MPF.tmsg=function(to,m){if(!SOC||!AX())return;m.from=AX().AFS.me;m.t=sNow();return SOC.child('tmsg/'+to).push(m)};
+	MPF.invite=function(){return false};
+	MPF.tmsg=function(to,m){if(!SOC||!AX())return;m.from=AX().AFS.me;m.t=sNow();return SOC.child('tmsg/'+to).push(m)};
 function sha256(str){
 function R(n,x){return(x>>>n)|(x<<(32-n))}
 var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
@@ -13453,7 +13438,7 @@ b.style.display='block';b.style.left=(r.right+8)+'px';b.style.top=r.top+'px';b.s
 'use strict';
 /* Os dois sistemas de convite foram removidos. */
 function clean(){
-  ['mfSquadInviteV2','mfSquadQuick','mfRefFriends','nlInv'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
+  ['mfSquadQuick','mfRefFriends','nlInv'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
   var p=document.getElementById('mfSquadPanel');if(p)p.remove();
 }
 window.NLINV=function(){return false};
