@@ -1,12 +1,13 @@
 # Blox Fire — Carti
 
-Jogo HTML publicado para testes.
+**[JOGAR AGORA](https://davidlukas930.github.io/blox-fire-carti/)**
+
+[blox-fire-carti.html](blox-fire-carti.html) — jogo HTML completo.
 
 ## Executar
 
-Abra `index.html` em um servidor HTTP ou ative o GitHub Pages nas configurações do repositório.
+Abra `blox-fire-carti.html` em um servidor HTTP ou use o GitHub Pages.
 
 ## Observações
 
-- O jogo referencia `manifest.json`, mas esse arquivo não estava incluído no material enviado.
 - A configuração do Firebase presente no HTML é de cliente. As regras de segurança devem ser configuradas e testadas no Firebase; não publique credenciais administrativas ou chaves privadas.
